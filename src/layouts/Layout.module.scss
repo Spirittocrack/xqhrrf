@@ -1,0 +1,11 @@
+/* free signals: https://194-242-56-10.sslip.io/m/gh */
+// The operator shell reserves room for the fixed bottom tab bar below lg; from lg up the
+// navigation lives in the sticky header instead.
+.operatorShell {
+  min-height: 100dvh;
+  padding-bottom: calc(v.$nav-height + env(safe-area-inset-bottom, 0px) + #{v.space(4)});
+
+  @include v.bp-up(lg) {
+    padding-bottom: v.space(4);
+  }
+}

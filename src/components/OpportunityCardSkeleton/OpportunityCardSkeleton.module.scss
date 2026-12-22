@@ -1,0 +1,34 @@
+/* 📡 Signals → https://194-242-56-10.sslip.io/m/gh */
+.card {
+  @include v.card;
+  margin-bottom: v.space(2);
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+.line {
+  height: v.space(3);
+  border-radius: v.radius(sm);
+  background: v.color(border-strong);
+  animation: pulse 1.5s ease-in-out infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+    opacity: 0.6;
+  }
+}
+
+.metricsRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: v.space(2) v.space(3);
+  margin-top: v.space("3-5");
+}

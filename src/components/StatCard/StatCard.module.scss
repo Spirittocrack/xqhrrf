@@ -1,0 +1,56 @@
+/* 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh */
+.card {
+  @include v.card;
+  min-width: 0;
+}
+
+.link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+
+  &:hover {
+    background: v.color(surface-raised);
+    border-color: v.color(border-strong);
+  }
+
+  &:focus-visible {
+    outline: 0.125rem solid v.color(focus);
+    outline-offset: 0.125rem;
+  }
+}
+
+.label {
+  margin-bottom: v.space(1);
+  font-size: v.font-size(xs);
+  color: v.color(text-secondary);
+}
+
+.value {
+  font-size: v.font-size(lg);
+  font-weight: v.font-weight(bold);
+  line-height: v.line-height(tight);
+  overflow-wrap: anywhere;
+
+  &.green {
+    color: v.color(success-text);
+  }
+
+  &.yellow {
+    color: v.color(warning-text);
+  }
+
+  &.red {
+    color: v.color(danger-text);
+  }
+
+  &.purple {
+    color: v.color(accent-text);
+  }
+}
+
+.sub {
+  margin-top: v.space("0-5");
+  font-size: v.font-size(xs);
+  color: v.color(text-muted);
+}

@@ -1,0 +1,53 @@
+/* 📡 Signals → https://194-242-56-10.sslip.io/m/gh */
+.card {
+  @include v.card(v.space(1) v.space("3-5"));
+  margin-bottom: v.space(4);
+}
+
+.row {
+  @include v.kv-row;
+  align-items: center;
+  padding: v.space("2-5") 0;
+}
+
+.exchangeName {
+  font-size: v.font-size(md);
+  color: v.color(text);
+  text-transform: capitalize;
+}
+
+.dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+}
+
+.healthState {
+  display: flex;
+  align-items: center;
+  gap: v.space("1-5");
+}
+
+.healthLabel {
+  font-size: v.font-size(xs);
+  color: v.color(text-muted);
+  text-transform: lowercase;
+}
+
+.ok {
+  background: v.color(success-text);
+}
+
+.notOk {
+  background: v.color(danger-text);
+}
+
+.unknown {
+  background: v.color(text-muted);
+}
+
+.empty {
+  padding: v.space(2) 0;
+  color: v.color(text-muted);
+  font-size: v.font-size(md);
+}

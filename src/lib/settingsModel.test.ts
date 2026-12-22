@@ -1,0 +1,49 @@
+// free signals: https://194-242-56-10.sslip.io/m/gh
+import { describe, expect, it } from "vitest";
+import {
+  SETTINGS_MEANING_GROUPS,
+  SPLIT_PERSONAL_FIELDS,
+  PRODUCT_MODES,
+  meaningGroupsForFields,
+  meaningGroupsForStyleFields,
+  ungroupedEditableFields,
+  ungroupedStyleFields,
+} from "./settingsModel";
+
+describe("settingsModel", () => {
+  it("keeps meaning-group fields a partition of the personal runbook set", () => {
+    const fromGroups = SETTINGS_MEANING_GROUPS.flatMap((group) => group.fields);
+    expect([...fromGroups].sort()).toEqual([...SPLIT_PERSONAL_FIELDS].sort());
+    expect(new Set(fromGroups).size).toBe(fromGroups.length);
+  });
+
+  it("exposes the four product presets in strictness order", () => {
+    expect(PRODUCT_MODES.map((mode) => mode.preset)).toEqual([
+      "conservative",
+      "balanced",
+      "aggressive",
+      "exploratory",
+    ]);
+  });
+
+  it("filters meaning groups to editable fields and reports leftovers", () => {
+    const editable = ["min_score_bps", "default_order_size_usd", "some_future_field"];
+    const groups = meaningGroupsForFields(editable);
+    expect(groups.map((group) => group.id)).toEqual(["deal-readiness", "sizing-capital"]);
+    expect(groups[0]?.fields).toEqual(["min_score_bps"]);
+    expect(ungroupedEditableFields(editable)).toEqual(["some_future_field"]);
+  });
+
+  it("hides Deals layer-1 knobs from Style meaning groups", () => {
+    const editable = [
+      "min_score_bps",
+      "min_volume_24h",
+      "default_order_size_usd",
+      "some_future_field",
+    ];
+    const groups = meaningGroupsForStyleFields(editable);
+    expect(groups.map((group) => group.id)).toEqual(["deal-readiness"]);
+    expect(groups[0]?.fields).toEqual(["min_volume_24h"]);
+    expect(ungroupedStyleFields(editable)).toEqual(["some_future_field"]);
+  });
+});

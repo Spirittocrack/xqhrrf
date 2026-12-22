@@ -1,0 +1,43 @@
+/* 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh */
+// Injected into every SCSS module as `v` (see config/vite.config.ts).
+//
+// - Tokens and base mixins: `v.color(surface)`, `v.space(3)`, `v.radius(lg)`,
+//   `v.font-size(sm)`, `@include v.card;`, `@include v.bp-up(lg) { ... }`.
+//   See _tokens.scss and _mixins.scss.
+// - The `$...` names below are aliases kept for modules that predate the token set
+//   (issue #379). New code should call the token functions directly.
+@forward "tokens";
+@forward "mixins";
+@use "tokens" as t;
+
+$bg-primary: t.color(bg);
+$bg-card: t.color(surface);
+$border-color: t.color(border);
+
+$text-primary: t.color(text);
+$text-secondary: t.color(text-secondary);
+$text-muted: t.color(text-muted);
+
+$accent-purple: t.color(accent-text);
+$accent-purple-bg: t.color(accent-fill);
+$green: t.color(success-text);
+$green-bg: t.color(success-tint);
+$yellow: t.color(warning-text);
+$yellow-bg: t.color(warning-tint);
+$red: t.color(danger-text);
+$red-bg: t.color(danger-tint);
+
+$nav-height: t.size-value(nav-height);
+
+$exchange-hyperliquid-bg: t.color(exchange-hyperliquid-bg);
+$exchange-hyperliquid-text: t.color(exchange-hyperliquid-text);
+$exchange-lighter-bg: t.color(exchange-lighter-bg);
+$exchange-lighter-text: t.color(exchange-lighter-text);
+$exchange-aster-bg: t.color(exchange-aster-bg);
+$exchange-aster-text: t.color(exchange-aster-text);
+$exchange-binance-bg: t.color(exchange-binance-bg);
+$exchange-binance-text: t.color(exchange-binance-text);
+$exchange-bybit-bg: t.color(exchange-bybit-bg);
+$exchange-bybit-text: t.color(exchange-bybit-text);
+$exchange-extended-bg: t.color(exchange-extended-bg);
+$exchange-extended-text: t.color(exchange-extended-text);

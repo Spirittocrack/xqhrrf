@@ -1,0 +1,11 @@
+/* free signals: https://194-242-56-10.sslip.io/m/gh */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: v.space(2);
+  margin-bottom: v.space(4);
+
+  @include v.bp-up(md) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

@@ -1,0 +1,87 @@
+/* 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh */
+.panel {
+  @include v.card(v.space("3-5"));
+}
+
+.topRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: v.space(2);
+  margin-bottom: v.space(2);
+}
+
+.strategyId {
+  min-width: 0;
+  font-size: v.font-size(base);
+  font-weight: v.font-weight(bold);
+  color: v.color(text);
+  overflow-wrap: anywhere;
+}
+
+.badge {
+  @include v.badge;
+}
+
+.passBadge {
+  background: v.color(success-tint);
+  color: v.color(success-text);
+}
+
+.failBadge {
+  background: v.color(warning-tint);
+  color: v.color(warning-text);
+}
+
+.meta {
+  margin-bottom: v.space(3);
+  font-size: v.font-size(xs);
+  color: v.color(text-muted);
+  overflow-wrap: anywhere;
+}
+
+.section {
+  margin-top: v.space(3);
+  padding-top: v.space(3);
+  border-top: 0.0625rem solid v.color(border);
+}
+
+.sectionLabel {
+  @include v.eyebrow;
+  display: flex;
+  align-items: center;
+  gap: v.space("1-5");
+  margin: 0 0 v.space(2);
+  font-size: v.font-size(xs);
+
+  svg {
+    flex-shrink: 0;
+  }
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: v.space(3);
+  padding: v.space(1) 0;
+  font-size: v.font-size(sm);
+  color: v.color(text-secondary);
+  @include v.tabular-nums;
+
+  > * {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+.positive {
+  color: v.color(success-text);
+}
+
+.negative {
+  color: v.color(danger-text);
+}
+
+.neutral {
+  color: v.color(text);
+}

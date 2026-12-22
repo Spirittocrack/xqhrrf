@@ -1,0 +1,19 @@
+.badge {
+  @include v.badge;
+  padding: v.space("0-5") v.space("2-5");
+}
+
+.ready {
+  background: v.color(success-tint);
+  color: v.color(success-text);
+}
+
+.watching {
+  background: v.color(warning-tint);
+  color: v.color(warning-text);
+}
+
+.blocked {
+  background: v.color(danger-tint);
+  color: v.color(danger-text);
+}

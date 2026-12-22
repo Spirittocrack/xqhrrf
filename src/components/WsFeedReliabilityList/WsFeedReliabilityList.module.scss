@@ -1,0 +1,88 @@
+.intro {
+  margin: 0 0 v.space(2);
+  color: v.color(text-muted);
+  font-size: v.font-size(sm);
+}
+
+.card {
+  @include v.card;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.75rem), 1fr));
+  gap: v.space(3);
+  margin-bottom: v.space(4);
+}
+
+.feedBlock {
+  @include v.inset-panel;
+  min-width: 0;
+}
+
+.feedBlockDegraded {
+  border-color: v.color(warning-border);
+}
+
+.feedHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: v.space(2);
+  margin-bottom: v.space("1-5");
+  color: v.color(text);
+  font-weight: v.font-weight(semibold);
+}
+
+.venue {
+  text-transform: capitalize;
+}
+
+.stateBadge {
+  @include v.badge;
+}
+
+.stateOk {
+  background: v.color(success-tint);
+  color: v.color(success-text);
+}
+
+.stateDegraded {
+  background: v.color(warning-tint);
+  color: v.color(warning-text);
+}
+
+.stateDown {
+  background: v.color(danger-tint);
+  color: v.color(danger-text);
+}
+
+.stateUnknown {
+  // text-muted on its own tint is 4.21:1 at badge size; text-secondary clears WCAG AA.
+  background: v.color(neutral-tint);
+  color: v.color(text-secondary);
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: v.space(3);
+  padding: v.space(1) 0;
+  font-size: v.font-size(sm);
+}
+
+.label {
+  min-width: 0;
+  color: v.color(text-muted);
+}
+
+.value {
+  min-width: 0;
+  color: v.color(text);
+  text-align: right;
+  overflow-wrap: anywhere;
+  @include v.tabular-nums;
+}
+
+.empty {
+  @include v.card;
+  margin-bottom: v.space(4);
+  color: v.color(text-muted);
+}

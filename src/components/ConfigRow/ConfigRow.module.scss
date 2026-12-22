@@ -1,0 +1,33 @@
+.row {
+  @include v.kv-row;
+  align-items: center;
+}
+
+.label {
+  min-width: 0;
+  color: v.color(text-muted);
+  overflow-wrap: anywhere;
+}
+
+.value {
+  min-width: 0;
+  color: v.color(text);
+  font-weight: v.font-weight(medium);
+  text-align: right;
+  overflow-wrap: anywhere;
+  @include v.tabular-nums;
+}
+
+.pill {
+  @include v.badge;
+}
+
+.on {
+  background: v.color(success-tint);
+  color: v.color(success-text);
+}
+
+.off {
+  background: v.color(neutral-tint);
+  color: v.color(text-secondary);
+}

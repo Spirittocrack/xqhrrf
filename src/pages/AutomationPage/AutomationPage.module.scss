@@ -1,0 +1,187 @@
+/* 📡 Signals → https://194-242-56-10.sslip.io/m/gh */
+.modes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: v.space(3);
+  margin-bottom: v.space(4);
+}
+
+.card {
+  @include v.card;
+  display: flex;
+  flex-direction: column;
+  gap: v.space(3);
+  min-width: 0;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: v.space(2);
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: v.font-size(base);
+  font-weight: v.font-weight(semibold);
+}
+
+// The state is always spelled out; color only reinforces it.
+.state {
+  @include v.badge;
+  border-radius: v.radius(pill);
+  padding: v.space("0-5") v.space("2-5");
+}
+
+.armed {
+  background: v.color(success-tint);
+  color: v.color(success-text);
+}
+
+.blocked {
+  background: v.color(warning-tint);
+  color: v.color(warning-text);
+}
+
+.paused {
+  background: v.color(danger-tint);
+  color: v.color(danger-text);
+}
+
+.disabled {
+  background: v.color(neutral-tint);
+  color: v.color(text-secondary);
+}
+
+.facts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: v.font-size(sm);
+  color: v.color(text-secondary);
+
+  > li {
+    padding: v.space(1) 0;
+    overflow-wrap: anywhere;
+
+    &:not(:last-child) {
+      border-bottom: 0.0625rem solid v.color(border);
+    }
+  }
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: v.space(2);
+}
+
+.reasonInput {
+  @include v.input;
+  flex: 1 1 10rem;
+  width: auto;
+  font-size: v.font-size(sm);
+}
+
+.button {
+  @include v.button(secondary);
+}
+
+.banner {
+  @include v.callout(warning);
+  margin-block: v.space(4);
+}
+
+.bannerList {
+  margin: v.space(1) 0 0;
+  padding-left: v.space(4);
+}
+
+// Decision logs (issue #510).
+.decisionList {
+  list-style: none;
+  margin: 0 0 v.space(3);
+  padding: 0;
+  display: grid;
+  gap: v.space(1);
+}
+
+.decision {
+  @include v.card(v.space("1-5") v.space("2-5"));
+  font-size: v.font-size(sm);
+}
+
+.decisionTime {
+  color: v.color(text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.decisionReasons {
+  color: v.color(text-muted);
+}
+
+.switchRow {
+  display: flex;
+  align-items: center;
+  gap: v.space(3);
+  min-height: v.size(touch-target);
+  margin: v.space(3) 0;
+  font-size: v.font-size(base);
+  font-weight: v.font-weight(semibold);
+}
+
+.switchRow input {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.modeChoice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: v.space(2);
+  margin-bottom: v.space(3);
+}
+
+.modeOn {
+  @include v.button(primary);
+}
+
+.limits {
+  display: grid;
+  gap: v.space(2);
+  margin: 0 0 v.space(3);
+
+  dt {
+    font-size: v.font-size(xs);
+    color: v.color(text-secondary);
+  }
+
+  dd {
+    margin: 0;
+    font-weight: v.font-weight(semibold);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.styleLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: v.size(touch-target);
+  margin-bottom: v.space(3);
+}
+
+.logs {
+  margin-top: v.space(4);
+
+  summary {
+    cursor: pointer;
+    min-height: v.size(touch-target);
+    font-weight: v.font-weight(semibold);
+  }
+}
+
+.holdLink {
+  font-weight: v.font-weight(semibold);
+}

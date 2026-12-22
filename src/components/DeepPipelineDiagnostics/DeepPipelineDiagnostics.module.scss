@@ -1,0 +1,168 @@
+/* 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh */
+.panel {
+  margin-bottom: v.space(4);
+}
+
+.stateBar {
+  @include v.card(v.space("2-5") v.space(3));
+  margin-bottom: v.space(3);
+  color: v.color(text-secondary);
+  font-size: v.font-size(sm);
+  box-shadow: none;
+
+  &[data-level="low"] {
+    border-color: v.color(warning-border);
+    background: v.color(warning-tint);
+  }
+
+  &[data-level="high"] {
+    border-color: v.color(warning-text);
+    background: v.color(warning-tint);
+  }
+
+  &[data-level="empty"] {
+    border-style: dashed;
+    color: v.color(text-muted);
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: v.space(3);
+  margin-bottom: v.space(3);
+
+  @include v.bp-up(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.card {
+  @include v.card;
+  min-width: 0;
+  margin-bottom: v.space(3);
+}
+
+.title {
+  margin: 0 0 v.space(2);
+  font-size: v.font-size(md);
+  font-weight: v.font-weight(semibold);
+  color: v.color(text);
+}
+
+.titleRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: v.space(2);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: v.space("1-5");
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row,
+.summaryItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: v.space(3);
+  font-size: v.font-size(sm);
+
+  > * {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+.label,
+.summaryLabel {
+  color: v.color(text-secondary);
+  text-transform: capitalize;
+}
+
+.heatLabel {
+  color: v.color(text);
+  text-transform: capitalize;
+}
+
+.value,
+.summaryMeta,
+.heatValue {
+  color: v.color(text);
+  text-align: right;
+  @include v.tabular-nums;
+}
+
+.empty {
+  margin: 0;
+  color: v.color(text-muted);
+  font-size: v.font-size(sm);
+}
+
+.legend {
+  margin: v.space(2) 0 0;
+  color: v.color(text-muted);
+  font-size: v.font-size(xs);
+}
+
+.heatmap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: v.space("1-5");
+}
+
+.heatRow {
+  display: flex;
+  justify-content: space-between;
+  gap: v.space(3);
+  padding: v.space("1-5") v.space(2);
+  border: 0.0625rem solid v.color(info-border);
+  border-radius: v.radius(md);
+  background: v.color(info-tint);
+}
+
+.toggleButton {
+  @include v.button-small(secondary);
+  border-radius: v.radius(pill);
+}
+
+.tableWrap {
+  @include v.scroll-x;
+}
+
+.table {
+  width: 100%;
+  min-width: 32rem;
+  border-collapse: collapse;
+  font-size: v.font-size(sm);
+
+  th,
+  td {
+    padding: v.space("1-5") v.space(2);
+    border-bottom: 0.0625rem solid v.color(border);
+    text-align: right;
+    @include v.tabular-nums;
+  }
+
+  th:first-child,
+  td:first-child {
+    text-align: left;
+  }
+
+  th {
+    color: v.color(text-muted);
+    font-size: v.font-size(xs);
+    font-weight: v.font-weight(semibold);
+  }
+
+  tbody tr:last-child td {
+    border-bottom: none;
+  }
+}

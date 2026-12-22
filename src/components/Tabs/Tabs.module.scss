@@ -1,0 +1,26 @@
+/* 📡 Signals → https://194-242-56-10.sslip.io/m/gh */
+.tabs {
+  position: sticky;
+  top: var(--app-sticky-top, 0px);
+  z-index: v.z(sticky);
+  display: flex;
+  gap: v.space(2);
+  margin-bottom: v.space(2);
+  padding: v.space(2) v.space(1);
+  overflow-x: auto;
+  background: v.color(bg);
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.tab {
+  @include v.chip;
+}
+
+.active {
+  @include v.chip-active;
+}

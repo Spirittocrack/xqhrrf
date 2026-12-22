@@ -1,0 +1,111 @@
+/* 📡 Signals → https://194-242-56-10.sslip.io/m/gh */
+// Phone and tablet: fixed bottom tab bar (thumb reach). Desktop (lg+): inline links in the
+// sticky AppHeader. The operator layout reserves bottom space for the bar below lg.
+.nav {
+  position: fixed;
+  bottom: v.space(2);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: v.z(nav);
+  display: flex;
+  align-items: stretch;
+  justify-content: space-around;
+  width: min(calc(100% - #{v.space(4)}), 40rem);
+  min-height: calc(v.$nav-height + env(safe-area-inset-bottom, 0px));
+  padding: v.space(1) v.space(1) calc(#{v.space(1)} + env(safe-area-inset-bottom, 0px));
+  background: v.color(surface);
+  border: 0.0625rem solid v.color(border-strong);
+  border-radius: v.radius(xl);
+  box-shadow: v.shadow(lg);
+}
+
+.item {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: v.space("0-5");
+  padding: v.space(1) v.space("0-5");
+  border-radius: v.radius(lg);
+  color: v.color(text-muted);
+  text-decoration: none;
+  transition:
+    color v.duration(fast) v.easing(standard),
+    background-color v.duration(fast) v.easing(standard);
+
+  &:hover {
+    color: v.color(text);
+  }
+
+  &:focus-visible {
+    @include v.focus-ring(-0.125rem);
+    color: v.color(text);
+  }
+}
+
+.active {
+  color: v.color(accent-text);
+  background: v.color(accent-tint);
+
+  &:hover {
+    color: v.color(accent-text);
+  }
+}
+
+.icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+}
+
+.label {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: v.font-size("2xs");
+  font-weight: v.font-weight(medium);
+}
+
+@include v.bp-down(sm) {
+  .label {
+    font-size: 0.625rem;
+    letter-spacing: -0.01em;
+  }
+}
+
+@include v.bp-up(lg) {
+  .nav {
+    position: static;
+    transform: none;
+    flex: 1 1 auto;
+    justify-content: flex-end;
+    gap: v.space(1);
+    width: auto;
+    min-height: 0;
+    padding: 0;
+    background: none;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .item {
+    flex: 0 0 auto;
+    flex-direction: row;
+    gap: v.space("1-5");
+    padding: v.space("1-5") v.space("2-5");
+    border-radius: v.radius(md);
+  }
+
+  .icon {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .label {
+    font-size: v.font-size(sm);
+  }
+}

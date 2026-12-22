@@ -1,0 +1,48 @@
+/* free signals: https://194-242-56-10.sslip.io/m/gh */
+.warnBox,
+.infoBox,
+.okBox {
+  margin-bottom: v.space("2-5");
+  padding: v.space("2-5") v.space(3);
+  border: 0.0625rem solid;
+  border-radius: v.radius(lg);
+  color: v.color(text-secondary);
+  font-size: v.font-size(sm);
+}
+
+.warnBox {
+  border-color: v.color(warning-border);
+  background: v.color(warning-tint);
+}
+
+.infoBox {
+  border-color: v.color(border);
+  background: v.color(surface);
+  color: v.color(text-muted);
+}
+
+.okBox {
+  border-color: v.color(success-border);
+  background: v.color(success-tint);
+}
+
+.badge {
+  @include v.badge;
+  margin-right: v.space("1-5");
+  border-radius: v.radius(pill);
+}
+
+.warnBadge {
+  background: v.color(warning-tint);
+  color: v.color(warning-text);
+}
+
+.infoBadge {
+  background: v.color(neutral-tint);
+  color: v.color(text-secondary);
+}
+
+.okBadge {
+  background: v.color(success-tint);
+  color: v.color(success-text);
+}

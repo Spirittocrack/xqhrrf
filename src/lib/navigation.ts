@@ -1,0 +1,229 @@
+import {
+  Activity,
+  Bell,
+  BookOpen,
+  Briefcase,
+  Bot,
+  Building2,
+  FlaskConical,
+  LineChart,
+  MoreHorizontal,
+  Play,
+  ShieldCheck,
+  SlidersHorizontal,
+  Wrench,
+  type LucideIcon,
+  Rocket,
+  BarChart3,
+} from "lucide-react";
+
+export interface NavItem {
+  to: string;
+  label: string;
+  icon: LucideIcon;
+  /** Extra path prefixes that keep this item highlighted (pages reached from it). */
+  matchPrefixes?: readonly string[];
+}
+
+/** Display & alerts (group 1 of the Settings → More split). */
+export const DISPLAY_ALERTS_PATH = "/settings/display-alerts";
+
+/** Legacy personal group paths — redirect to Display & alerts Style. */
+export const DEAL_READINESS_PATH = "/settings/deal-readiness";
+export const SIZING_CAPITAL_PATH = "/settings/sizing-capital";
+export const RISK_SAFETY_PATH = "/settings/risk-safety";
+export const STRATEGY_TUNING_PATH = "/settings/strategy-tuning";
+
+/** Style section on Display & alerts (preset + meaning-grouped fields). */
+export const DISPLAY_ALERTS_STYLE_PATH = `${DISPLAY_ALERTS_PATH}#style`;
+
+/** Fees & venues (group 6, read-only). */
+export const FEES_VENUES_PATH = "/settings/fees-venues";
+
+/** Shared defaults & operator runtime (group 7). */
+export const SHARED_DEFAULTS_PATH = "/settings/shared-defaults";
+
+/**
+ * Hashes that used to live on `/settings` and now redirect to Display & alerts.
+ * Other `/settings` hashes (and bare `/settings`) redirect to Shared defaults.
+ */
+export const DISPLAY_ALERTS_HASHES: ReadonlySet<string> = new Set([
+  "style",
+  "notifications",
+  "hidden-deals",
+]);
+
+/**
+ * Default bottom menu:
+ * Deals | Stats | Backtest | More.
+ * Settings groups live under More (always). Health (`/status`) stays routable for deep links/ops
+ * but is not a bar tab — it appears under More → Tools.
+ * Auto/Positions stay under More → Tools until live entry is allowed.
+ */
+export const NAV_ITEMS: readonly NavItem[] = [
+  { to: "/", label: "Deals", icon: LineChart },
+  { to: "/learn/statistics", label: "Stats", icon: BarChart3 },
+  { to: "/backtest", label: "Backtest", icon: FlaskConical },
+  {
+    to: "/more",
+    label: "More",
+    icon: MoreHorizontal,
+    // /learn/statistics is also matched, but Nav prefers the longer Stats path.
+    matchPrefixes: ["/learn", "/welcome", "/settings"],
+  },
+];
+
+/**
+ * Live-entry bottom menu: Auto sits between Deals and Stats (five tabs).
+ * Settings groups stay under More. More stays highlighted on `/settings*`
+ * and other Learn pages that are not Stats. Backtest stays on the bar just before More.
+ */
+export const LIVE_NAV_ITEMS: readonly NavItem[] = [
+  { to: "/", label: "Deals", icon: LineChart },
+  { to: "/automation", label: "Auto", icon: Bot },
+  { to: "/learn/statistics", label: "Stats", icon: BarChart3 },
+  { to: "/backtest", label: "Backtest", icon: FlaskConical },
+  {
+    to: "/more",
+    label: "More",
+    icon: MoreHorizontal,
+    matchPrefixes: ["/learn", "/welcome", "/settings"],
+  },
+];
+
+export function getNavItems(canArmLiveEntry: boolean): readonly NavItem[] {
+  return canArmLiveEntry ? LIVE_NAV_ITEMS : NAV_ITEMS;
+}
+
+export interface MoreSection {
+  title: string;
+  items: readonly { to: string; label: string; description: string; icon: LucideIcon }[];
+}
+
+/**
+ * Settings → More: three rows after preset consolidation.
+ * Style (presets + meaning-grouped personal fields) lives under Display & alerts.
+ * Deal readiness / sizing / risk / strategy are no longer separate More items.
+ */
+const SETTINGS_SECTION: MoreSection = {
+  title: "Settings",
+  items: [
+    {
+      to: DISPLAY_ALERTS_PATH,
+      label: "Display & alerts",
+      description: "Trading style presets, notifications, and hidden deals.",
+      icon: Bell,
+    },
+    {
+      to: FEES_VENUES_PATH,
+      label: "Fees & venues",
+      description: "Read-only fees, paired venues, and book-fetch knobs.",
+      icon: Building2,
+    },
+    {
+      to: SHARED_DEFAULTS_PATH,
+      label: "Shared defaults",
+      description: "Everyone-affecting runbook defaults and operator runtime snapshot.",
+      icon: SlidersHorizontal,
+    },
+  ],
+};
+
+const LEARN_SECTION: MoreSection = {
+  title: "Learn",
+  items: [
+    {
+      to: "/welcome",
+      label: "Getting started",
+      description: "Three short screens: what the app does, three risks, then a style choice.",
+      icon: Rocket,
+    },
+    {
+      to: "/learn/how-it-works",
+      label: "How it works",
+      description: "How the app finds deals, and what it does not do.",
+      icon: BookOpen,
+    },
+    {
+      to: "/learn/onboarding",
+      label: "Check connection",
+      description: "Confirm this device can reach the app and the exchanges.",
+      icon: ShieldCheck,
+    },
+  ],
+};
+
+const TOOLS_SECTION: MoreSection = {
+  title: "Tools",
+  items: [
+    {
+      to: "/status",
+      label: "Health",
+      description: "Runtime traffic light, exchange feeds, and recovery gates.",
+      icon: Activity,
+    },
+    {
+      to: "/automation",
+      label: "Auto",
+      description: "Automatic entries when trading is armed.",
+      icon: Bot,
+    },
+    {
+      to: "/positions",
+      label: "My open deals",
+      description: "Positions you hold now.",
+      icon: Briefcase,
+    },
+    {
+      to: "/execution/preflight",
+      label: "Execution readiness",
+      description: "Global execution readiness: mode, gate, blockers, and candidate.",
+      icon: Play,
+    },
+    {
+      to: "/operations",
+      label: "Operations",
+      description: "Open/close actions, positions, guardrails, and snapshot health.",
+      icon: Wrench,
+    },
+  ],
+};
+
+/**
+ * More order: Learn → Settings (7 groups) → Tools.
+ * "For experts" is reserved for collapsed advanced blocks inside pages — not a More section title.
+ * Stats is on the primary bar — do not duplicate under Learn.
+ * About / Journal stay routable but off More.
+ */
+export const MORE_SECTIONS: readonly MoreSection[] = [
+  LEARN_SECTION,
+  SETTINGS_SECTION,
+  TOOLS_SECTION,
+];
+
+/**
+ * Live mode: omit Auto from Tools when Auto already sits on the primary bar.
+ * Settings groups and Stats are never duplicated (Settings always More; Stats always bar).
+ */
+export function getMoreSections(canArmLiveEntry: boolean): readonly MoreSection[] {
+  if (!canArmLiveEntry) {
+    return MORE_SECTIONS;
+  }
+  return MORE_SECTIONS.map((section) =>
+    section.title === "Tools"
+      ? {
+          ...section,
+          items: section.items.filter((item) => item.to !== "/automation"),
+        }
+      : section
+  );
+}
+
+/** Operator garage / Mini App home (Deals). */
+export const OPERATOR_HOME_PATH = "/";
+
+export const APP_NAME = "Arbijuie";
+
+export function formatPageTitle(section: string): string {
+  return `${section} · ${APP_NAME}`;
+}

@@ -1,0 +1,24 @@
+/* 📡 Signals → https://194-242-56-10.sslip.io/m/gh */
+.wrapper {
+  position: relative;
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+
+.input {
+  @include v.input;
+  padding-left: v.space(8);
+  background: v.color(surface);
+  font-size: v.font-size(sm);
+}
+
+.icon {
+  position: absolute;
+  top: 50%;
+  left: v.space("2-5");
+  transform: translateY(-50%);
+  color: v.color(text-muted);
+  font-size: 1.35rem;
+  line-height: 1;
+  pointer-events: none;
+}

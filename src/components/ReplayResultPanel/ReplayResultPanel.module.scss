@@ -1,0 +1,148 @@
+/* 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh */
+.panel {
+  @include v.card(v.space("3-5"));
+  margin-bottom: v.space(4);
+}
+
+.usedParams {
+  margin-bottom: v.space(3);
+  padding-bottom: v.space(3);
+  border-bottom: 0.0625rem solid v.color(border);
+  font-size: v.font-size(xs);
+  color: v.color(text-muted);
+  overflow-wrap: anywhere;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: v.space(2) v.space(3);
+  margin-bottom: v.space(3);
+  font-size: v.font-size(sm);
+
+  @include v.bp-up(md) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.metricLabel {
+  font-size: v.font-size("2xs");
+  color: v.color(text-muted);
+}
+
+.metricValue {
+  font-weight: v.font-weight(semibold);
+  color: v.color(text);
+  @include v.tabular-nums;
+}
+
+.positive {
+  color: v.color(success-text);
+}
+
+.negative {
+  color: v.color(danger-text);
+}
+
+.neutral {
+  color: v.color(text);
+}
+
+.createLockButton {
+  @include v.button(primary);
+  width: 100%;
+  min-height: 2.5rem;
+  font-size: v.font-size(md);
+}
+
+.section {
+  margin-top: v.space(3);
+  padding-top: v.space(3);
+  border-top: 0.0625rem solid v.color(border);
+}
+
+.sectionLabel {
+  margin-bottom: v.space("1-5");
+  font-size: v.font-size(xs);
+  font-weight: v.font-weight(semibold);
+  color: v.color(text-secondary);
+}
+
+.metricLabelWithHelp {
+  display: inline-flex;
+  align-items: center;
+  gap: v.space(1);
+}
+
+.metricInlineHelp {
+  display: inline-flex;
+  align-items: center;
+  gap: v.space(1);
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: v.space(3);
+  padding: v.space(1) 0;
+  font-size: v.font-size(sm);
+  color: v.color(text-secondary);
+  @include v.tabular-nums;
+
+  > * {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+.coverageSection {
+  margin-top: v.space(2);
+}
+
+.coverageLegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: v.space(1);
+  margin-bottom: v.space("1-5");
+}
+
+.sectionSubLabel {
+  margin-bottom: v.space(1);
+  font-size: v.font-size("2xs");
+  color: v.color(text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.coverageDetail {
+  font-size: v.font-size(xs);
+  color: v.color(text-muted);
+}
+
+.coverageValue {
+  display: inline-flex;
+  align-items: center;
+  gap: v.space(1);
+}
+
+.coverageBadge {
+  @include v.badge(neutral);
+  justify-content: center;
+  min-width: 3.5rem;
+  padding-inline: v.space(1);
+}
+
+.good {
+  @include v.badge(success);
+  padding-inline: v.space(1);
+}
+
+.warn {
+  @include v.badge(warning);
+  padding-inline: v.space(1);
+}
+
+.poor {
+  @include v.badge(danger);
+  padding-inline: v.space(1);
+}

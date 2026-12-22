@@ -1,0 +1,79 @@
+/* 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh */
+.controls {
+  position: sticky;
+  top: var(--app-sticky-top, 0px);
+  z-index: v.z(sticky);
+  padding: v.space(2) 0;
+  background: v.color(bg);
+}
+
+.topRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: v.space(2);
+  margin-bottom: v.space(1);
+
+  > * {
+    min-width: 0;
+  }
+}
+
+.sortSelect {
+  @include v.select;
+  width: auto;
+  min-width: 8.75rem;
+  color: v.color(text-secondary);
+}
+
+.filterHint {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: v.space(2) v.space(3);
+  margin: v.space(2) 0 v.space(3);
+  padding: v.space("2-5") v.space(3);
+  border: 0.0625rem solid v.color(border);
+  border-radius: v.radius(lg);
+  background: v.color(surface);
+  color: v.color(text-secondary);
+  font-size: v.font-size(xs);
+}
+
+.filterHintButton {
+  @include v.button-small(ghost);
+}
+
+.group {
+  margin-top: v.space(3);
+}
+
+.groupToggle {
+  // Stick under the app header so scroll cannot tuck the control under sticky
+  // chrome (nav z-index) that would intercept open/close clicks.
+  position: sticky;
+  top: max(
+    var(--app-sticky-top, 0px),
+    calc(#{v.size(header-height)} + env(safe-area-inset-top, 0px))
+  );
+  z-index: v.z(sticky);
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  padding: v.space("2-5") v.space(3);
+  border: 0.0625rem solid v.color(border);
+  border-radius: v.radius(lg);
+  background: v.color(surface);
+  color: v.color(text);
+  font-size: v.font-size(sm);
+  font-weight: v.font-weight(semibold);
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.groupHint {
+  margin: v.space(1) 0 0;
+  font-size: v.font-size(xs);
+  color: v.color(text-muted);
+}

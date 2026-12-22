@@ -1,0 +1,27 @@
+// Shared page frame for pages without their own stylesheet. The rules live in the
+// `page-*` mixins so OpportunitiesPage.module.scss (also shared) stays identical.
+.page {
+  @include v.page-frame;
+}
+
+.header {
+  @include v.page-header;
+}
+
+.title {
+  @include v.page-title;
+  margin-bottom: v.space(3);
+}
+
+.sectionTitle {
+  @include v.section-title;
+}
+
+.errorBox {
+  @include v.error-box;
+}
+
+.hint {
+  @include v.hint;
+  margin-bottom: v.space(2);
+}

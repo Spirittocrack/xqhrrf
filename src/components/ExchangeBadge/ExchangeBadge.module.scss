@@ -1,0 +1,24 @@
+/* 📡 Signals → https://194-242-56-10.sslip.io/m/gh */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: v.space(1) v.space("2-5");
+  border-radius: v.radius(sm);
+  font-size: v.font-size("2xs");
+  font-weight: v.font-weight(semibold);
+  white-space: nowrap;
+}
+
+$venues: hyperliquid, lighter, aster, binance, bybit, extended;
+
+@each $venue in $venues {
+  .#{$venue} {
+    background: v.color(exchange-#{$venue}-bg);
+    color: v.color(exchange-#{$venue}-text);
+  }
+}
+
+.unknown {
+  background: v.color(neutral-tint);
+  color: v.color(text-secondary);
+}

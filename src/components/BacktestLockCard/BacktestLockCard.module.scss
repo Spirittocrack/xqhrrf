@@ -1,0 +1,80 @@
+.card {
+  @include v.card;
+  margin-bottom: v.space(2);
+}
+
+.topRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: v.space(2);
+  margin-bottom: v.space("1-5");
+}
+
+.strategyId {
+  min-width: 0;
+  font-size: v.font-size(md);
+  font-weight: v.font-weight(bold);
+  color: v.color(text);
+  overflow-wrap: anywhere;
+}
+
+.badge {
+  @include v.badge;
+}
+
+.passBadge {
+  background: v.color(success-tint);
+  color: v.color(success-text);
+}
+
+.failBadge {
+  background: v.color(warning-tint);
+  color: v.color(warning-text);
+}
+
+.meta {
+  margin-bottom: v.space(2);
+  font-size: v.font-size(xs);
+  color: v.color(text-muted);
+  overflow-wrap: anywhere;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: v.space("1-5") v.space(3);
+  margin-bottom: v.space(3);
+  font-size: v.font-size(sm);
+
+  @include v.bp-up(md) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.metricLabel {
+  font-size: v.font-size("2xs");
+  color: v.color(text-muted);
+}
+
+.metricValue {
+  font-weight: v.font-weight(semibold);
+  @include v.tabular-nums;
+}
+
+.positive {
+  color: v.color(success-text);
+}
+
+.negative {
+  color: v.color(danger-text);
+}
+
+.neutral {
+  color: v.color(text);
+}
+
+.viewButton {
+  @include v.button-small(ghost);
+  width: 100%;
+}

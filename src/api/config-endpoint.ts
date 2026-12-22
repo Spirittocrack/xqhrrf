@@ -1,0 +1,29 @@
+// 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+import { API_URL, authFetch } from "./config";
+import type { ConfigResponse, ConfigUpdateRequest } from "./types";
+
+export async function fetchConfig(): Promise<ConfigResponse> {
+  const res = await authFetch(`${API_URL}/config`);
+  if (!res.ok) {
+    throw new Error(`GET /config failed: ${res.status}`);
+  }
+  return res.json();
+}
+
+export async function patchConfig(payload: ConfigUpdateRequest): Promise<ConfigResponse> {
+  const res = await authFetch(`${API_URL}/config`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+
+  if (!res.ok) {
+    const detail = await res
+      .json()
+      .then((body) => (body?.detail ? `: ${JSON.stringify(body.detail)}` : ""))
+      .catch(() => "");
+    throw new Error(`PATCH /config failed: ${res.status}${detail}`);
+  }
+
+  return res.json();
+}

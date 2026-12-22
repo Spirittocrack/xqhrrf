@@ -1,0 +1,100 @@
+/* 📡 Signals → https://194-242-56-10.sslip.io/m/gh */
+.container {
+  margin-bottom: v.space(4);
+}
+
+.caption {
+  margin: 0 0 v.space(2);
+  font-size: v.font-size(xs);
+  color: v.color(text-muted);
+}
+
+.banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: v.space(2);
+  margin-bottom: v.space(3);
+  padding: v.space(3);
+  border: 0.0625rem solid;
+  border-radius: v.radius(lg);
+  font-size: v.font-size(sm);
+  color: v.color(text);
+}
+
+.starting,
+.reconnecting {
+  background: v.color(warning-tint);
+  border-color: v.color(warning-border);
+}
+
+.degraded {
+  background: v.color(danger-tint);
+  border-color: v.color(danger-border);
+}
+
+.badge {
+  @include v.badge;
+}
+
+.starting .badge,
+.reconnecting .badge {
+  background: v.color(warning-fill);
+  color: v.color(text-on-fill);
+}
+
+.degraded .badge {
+  background: v.color(danger-fill);
+  color: v.color(text-on-fill);
+}
+
+.detail {
+  flex-basis: 100%;
+  font-size: v.font-size(xs);
+  color: v.color(text-secondary);
+}
+
+.retryButton {
+  @include v.button-small(ghost);
+  margin-left: auto;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: v.space(2);
+  margin-bottom: v.space(3);
+}
+
+.card {
+  @include v.card;
+  min-width: 0;
+}
+
+.cardTitle {
+  margin-bottom: v.space("1-5");
+  font-size: v.font-size(xs);
+  font-weight: v.font-weight(semibold);
+  color: v.color(text-secondary);
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  justify-content: space-between;
+  gap: v.space(2);
+  padding: v.space(1) 0;
+  font-size: v.font-size(xs);
+  color: v.color(text-secondary);
+  @include v.tabular-nums;
+
+  > * {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}

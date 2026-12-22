@@ -1,0 +1,271 @@
+/* 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh */
+.card {
+  @include v.card;
+  margin-bottom: v.space(2);
+  transition: border-color v.duration(fast) v.easing(standard);
+
+  &:hover {
+    border-color: v.color(border-strong);
+  }
+}
+
+.topRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: v.space(2);
+  margin-bottom: v.space("2-5");
+}
+
+.symbol {
+  margin: 0;
+  font-size: v.font-size(base);
+  font-weight: v.font-weight(bold);
+  color: v.color(text);
+  overflow-wrap: anywhere;
+}
+
+.route {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: v.space("1-5");
+  margin-bottom: v.space(3);
+}
+
+.arrow {
+  color: v.color(text-muted);
+  font-size: v.font-size(xs);
+}
+
+.sideLabel {
+  font-size: v.font-size(xs);
+  font-weight: v.font-weight(semibold);
+  color: v.color(text-secondary);
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: v.space(2) v.space(3);
+  margin-top: v.space(1);
+  font-size: v.font-size(md);
+
+  @include v.bp-up(md) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.metricLabel {
+  margin-bottom: v.space("0-5");
+  font-size: v.font-size(xs);
+  color: v.color(text-muted);
+}
+
+.metricLabelWithHelp {
+  display: flex;
+  align-items: center;
+  gap: v.space(1);
+  margin-bottom: v.space("0-5");
+  font-size: v.font-size(xs);
+  color: v.color(text-muted);
+}
+
+.metricValue {
+  font-weight: v.font-weight(semibold);
+  color: v.color(text);
+  overflow-wrap: anywhere;
+  @include v.tabular-nums;
+}
+
+.score {
+  color: v.color(accent-text);
+}
+
+.expandButton {
+  @include v.button-small(ghost);
+  text-decoration: none;
+  margin-top: v.space(3);
+}
+
+.details {
+  margin-top: v.space(3);
+  padding-top: v.space(3);
+  border-top: 0.0625rem solid v.color(border);
+}
+
+.breakdownCard {
+  margin-bottom: v.space("1-5");
+  padding: v.space(2) v.space("2-5");
+  border: 0.0625rem solid v.color(accent-border);
+  border-radius: v.radius(md);
+  background: v.color(accent-tint);
+}
+
+.breakdownTitle {
+  @include v.eyebrow(text-muted);
+  margin-bottom: v.space(1);
+}
+
+.detailRow {
+  display: flex;
+  justify-content: space-between;
+  gap: v.space(3);
+  padding: v.space(1) 0;
+  font-size: v.font-size(xs);
+  color: v.color(text-secondary);
+  @include v.tabular-nums;
+
+  > * {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  > :last-child {
+    text-align: right;
+  }
+}
+
+.breakdownTotal {
+  margin-top: v.space(1);
+  padding-top: v.space("1-5");
+  border-top: 0.0625rem dashed v.color(neutral-border);
+  font-weight: v.font-weight(bold);
+}
+
+.positive {
+  color: v.color(success-text);
+}
+
+.negative {
+  color: v.color(danger-text);
+}
+
+.neutral {
+  color: v.color(text);
+}
+
+.instabilityBadge {
+  margin-top: v.space(1);
+  font-size: v.font-size(xs);
+  color: v.color(danger-text);
+}
+
+.sectionLabel {
+  @include v.eyebrow;
+  margin: v.space(3) 0 v.space("1-5");
+
+  &:first-child {
+    margin-top: 0;
+  }
+}
+
+.detailLabelWithHelp {
+  display: inline-flex;
+  align-items: center;
+  gap: v.space(1);
+}
+
+.subToggle {
+  @include v.button-small(ghost);
+  width: 100%;
+  margin: v.space(2) 0;
+  border-style: dashed;
+}
+
+// Modernized UX styles
+
+.riskBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: v.space("0-5");
+  padding: v.space("0-5") v.space("1-5");
+  border-radius: v.radius(md);
+  font-size: v.font-size("2xs");
+  font-weight: v.font-weight(semibold);
+  text-transform: uppercase;
+}
+
+.riskLow {
+  background: v.color(info-tint);
+  color: v.color(info-text);
+  border: 0.0625rem solid v.color(info-border);
+}
+
+.riskMedium {
+  background: v.color(warning-tint);
+  color: v.color(warning-text);
+  border: 0.0625rem solid v.color(warning-border);
+}
+
+.riskHigh {
+  background: v.color(danger-tint);
+  color: v.color(danger-text);
+  border: 0.0625rem solid v.color(danger-border);
+}
+
+.cardActionRow {
+  display: flex;
+  align-items: center;
+  gap: v.space(2);
+  margin-top: v.space(3);
+}
+
+.executeButton {
+  @include v.button-small(primary);
+  flex: 1 1 auto;
+  font-weight: v.font-weight(bold);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: v.space(1);
+}
+
+.headline {
+  margin: v.space(2) 0;
+}
+
+.headlineLabel {
+  font-size: v.font-size(xs);
+  color: v.color(text-muted);
+}
+
+.headlineValue {
+  font-size: v.font-size(xl);
+  font-weight: v.font-weight(bold);
+  @include v.tabular-nums;
+}
+
+.priceDanger,
+.priceWarning {
+  display: flex;
+  flex-direction: column;
+  gap: v.space(1);
+  margin-top: v.space(2);
+  font-size: v.font-size(xs);
+}
+
+.priceDanger {
+  @include v.callout(danger);
+}
+
+.priceWarning {
+  @include v.callout(warning);
+}
+
+.reasons {
+  margin-top: v.space(2);
+  font-size: v.font-size(xs);
+  color: v.color(text-secondary);
+}
+
+.reasonsTitle {
+  margin-bottom: v.space(1);
+  font-weight: v.font-weight(semibold);
+  color: v.color(text);
+}
+
+.reasonsList {
+  margin: 0;
+  padding-left: v.space(4);
+}

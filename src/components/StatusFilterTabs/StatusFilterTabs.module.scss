@@ -1,0 +1,17 @@
+/* 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh */
+.tabs {
+  display: flex;
+  gap: v.space("1-5");
+  margin: v.space(3) calc(-1 * #{v.space(1)});
+  padding: v.space(2) v.space(1);
+  overflow-x: auto;
+}
+
+.tab {
+  @include v.chip;
+  font-size: v.font-size(xs);
+
+  &.active {
+    @include v.chip-active;
+  }
+}
